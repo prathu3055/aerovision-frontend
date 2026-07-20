@@ -40,7 +40,8 @@ async function request(path, { method = 'GET', body, auth = false } = {}) {
 
   let res;
   try {
-    res = await fetch(`/api${path}`, { method, headers, body: payload });
+    const base = import.meta.env.VITE_API_URL || '';
+res = await fetch(`${base}/api${path}`, { method, headers, body: payload });
   } catch (err) {
     const networkError = new Error('Unable to reach the server. Please check your connection and try again.');
     networkError.code = 'NETWORK_ERROR';
